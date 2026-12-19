@@ -27,6 +27,8 @@ The switch is **global**: all programs and the Windows default change together. 
 
 **You do not need an administrator account to use it.** If your Windows account is not an administrator, enter the password of an administrator account when Windows asks. Only the installation uses that account. RustKeyboard runs under your own account, with your own settings.
 
+**No administrator password?** Download `RustKeyboard.exe` instead and put it in any folder of your own. It needs no installation.
+
 **Windows may show a warning**, because the program is not signed with a paid certificate. In the "Windows protected your PC" window, click **More info**, then **Run anyway**. Some antivirus programs may also report it by mistake. If you prefer, build it yourself (see [Building](#building)).
 
 **To update**, run the new setup file. It closes the running program and keeps your settings.
