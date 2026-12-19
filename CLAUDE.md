@@ -20,6 +20,7 @@ Windows tray program that switches the keyboard layout according to the physical
 - Comments: short and to the point, one line where possible. No paragraphs.
 - Keep `README.md` in step with changes users can see.
 - `cargo test -- --ignored --nocapture` prints the keyboards and layouts of this PC. Read-only.
+- `cargo test resource -- --ignored --nocapture` checks for leaked Windows handles and objects.
 
 ## Rules that must not change
 

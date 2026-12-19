@@ -37,3 +37,45 @@ fn without_access_key(text: &str) -> String {
 pub fn instance() -> HINSTANCE {
     unsafe { GetModuleHandleW(null()) }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::ptr::null_mut;
+    use windows_sys::Win32::System::Threading::{
+        GR_GDIOBJECTS, GR_USEROBJECTS, GetCurrentProcess, GetGuiResources, GetProcessHandleCount,
+    };
+
+    /// Handles, GDI objects and USER objects of this process.
+    fn resources() -> [u32; 3] {
+        let mut handles = 0;
+        unsafe {
+            let process = GetCurrentProcess();
+            GetProcessHandleCount(process, &mut handles);
+            let gdi = GetGuiResources(process, GR_GDIOBJECTS);
+            [handles, gdi, GetGuiResources(process, GR_USEROBJECTS)]
+        }
+    }
+
+    /// Run alone, other tests change the counts: cargo test resource -- --ignored --nocapture
+    #[test]
+    #[ignore = "counts the resources of the whole process"]
+    fn no_resource_leaks() {
+        let use_everything = || {
+            menu::build_for_test();
+            startup::is_enabled();
+            layouts::foreground();
+            // Without a window no icon appears, but it is still loaded and freed.
+            tray::add_icon(null_mut());
+        };
+        // Windows sets up some resources on first use.
+        (0..20).for_each(|_| use_everything());
+        let before = resources();
+        (0..1000).for_each(|_| use_everything());
+        let after = resources();
+        println!("handles, GDI, USER: {before:?} -> {after:?}");
+        for (before, after) in before.into_iter().zip(after) {
+            assert!(after <= before + 10);
+        }
+    }
+}

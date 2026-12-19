@@ -138,6 +138,25 @@ pub fn show(window: HWND, content: &Content) -> Option<Command> {
     menu.command(id)
 }
 
+/// Builds and destroys a menu with the real layouts.
+#[cfg(test)]
+pub fn build_for_test() {
+    let keyboard = super::devices::describe("test");
+    let layouts: Vec<_> = super::layouts::installed()
+        .into_iter()
+        .map(|layout| (layout, super::layouts::name(layout)))
+        .collect();
+    Menu::build(&Content {
+        keyboards: vec![SavedKeyboard {
+            keyboard,
+            action: Action::Ignore,
+            connected: true,
+        }],
+        layouts,
+        starts_with_windows: false,
+    });
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
