@@ -31,7 +31,7 @@ The switch is **global**: all programs and the Windows default change together. 
 
 **To update**, run the new setup file. It closes the running program and keeps your settings.
 
-**To uninstall**, use the list of installed apps in Windows. The uninstaller also turns off "Start with Windows" for your account, and asks whether to delete your settings.
+**To uninstall**, use the list of installed apps in Windows. This also turns off "Start with Windows". The uninstaller may keep your settings file. You can delete it yourself, see [Where the settings are saved](#where-the-settings-are-saved).
 
 ## Usage
 

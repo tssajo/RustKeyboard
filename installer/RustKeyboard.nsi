@@ -144,7 +144,20 @@ Function un.onInit
   SetOutPath "$WINDIR"
 FunctionEnd
 
-; Machine-wide part, elevated.
+; Deletes a registry value of all signed-in users.
+!macro DeleteUserValue KEY VALUE
+  StrCpy $0 0
+  ${Do}
+    EnumRegKey $1 HKU "" $0
+    ${If} $1 == ""
+      ${ExitDo}
+    ${EndIf}
+    DeleteRegValue HKU "$1\${KEY}" "${VALUE}"
+    IntOp $0 $0 + 1
+  ${Loop}
+!macroend
+
+; Elevated. Windows may start the whole uninstaller as another account, so HKCU is not enough.
 Function un.RemoveFiles
   !insertmacro CloseProgram
   Delete "$INSTDIR\${EXE}"
@@ -152,6 +165,7 @@ Function un.RemoveFiles
   RMDir "$INSTDIR"
   Delete "$SMPROGRAMS\${NAME}.lnk"
   DeleteRegKey HKLM "${UNINSTALL_KEY}"
+  !insertmacro DeleteUserValue "${RUN_KEY}" "${NAME}"
 FunctionEnd
 
 Section "Uninstall"
@@ -176,7 +190,7 @@ Section "Uninstall"
     Sleep 250
   ${EndWhile}
 
-  DeleteRegValue HKCU "${RUN_KEY}" "${NAME}"
+  ; Not found if Windows started this as another account. The file is then kept.
   ${If} ${FileExists} "$LOCALAPPDATA\${NAME}\config.txt"
     MessageBox MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2 "Also delete the saved keyboard settings?" /SD IDNO IDNO keep
     Delete "$LOCALAPPDATA\${NAME}\config.txt"

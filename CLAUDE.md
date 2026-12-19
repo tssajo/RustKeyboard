@@ -61,6 +61,7 @@ Windows tray program that switches the keyboard layout according to the physical
 - `installer/RustKeyboard.nsi`, built with NSIS (`C:\Program Files (x86)\NSIS\makensis.exe`). Run `cargo build --release` first: the version comes from the exe, which gets it from `Cargo.toml`.
 - It runs as the current user and elevates only the machine-wide part, by calling itself with `/ELEVATED`.
 - **The current user may not be an administrator.** UAC then uses another account, so elevated code sees the wrong `HKCU` and `%LOCALAPPDATA%`, and must not start the program.
+- Windows can start the whole uninstaller as that other account. The elevated part therefore deletes the Run value of all signed-in users through `HKU`.
 - It closes the running program with `WM_CLOSE` to the window class `RustKeyboard`.
 
 ## License
