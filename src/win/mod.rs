@@ -41,7 +41,6 @@ pub fn instance() -> HINSTANCE {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::ptr::null_mut;
     use windows_sys::Win32::System::Threading::{
         GR_GDIOBJECTS, GR_USEROBJECTS, GetCurrentProcess, GetGuiResources, GetProcessHandleCount,
     };
@@ -65,8 +64,8 @@ mod tests {
             menu::build_for_test();
             startup::is_enabled();
             layouts::foreground();
-            // Without a window no icon appears, but it is still loaded and freed.
-            tray::add_icon(null_mut());
+            // Not add_icon: that would leave a phantom icon in the notification area.
+            tray::with_icon(|icon| assert!(!icon.is_null()));
         };
         // Windows sets up some resources on first use.
         (0..20).for_each(|_| use_everything());

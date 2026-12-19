@@ -5,7 +5,7 @@ use windows_sys::Win32::UI::Controls::{LIM_SMALL, LoadIconMetric};
 use windows_sys::Win32::UI::Shell::{
     NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NOTIFYICONDATAW, Shell_NotifyIconW,
 };
-use windows_sys::Win32::UI::WindowsAndMessaging::{DestroyIcon, WM_APP};
+use windows_sys::Win32::UI::WindowsAndMessaging::{DestroyIcon, HICON, WM_APP};
 
 use super::{APP_NAME, instance, wide};
 
@@ -24,6 +24,14 @@ fn icon_data(window: HWND) -> NOTIFYICONDATAW {
     }
 }
 
+/// Runs `f` with the icon, then frees it.
+pub fn with_icon(f: impl FnOnce(HICON)) {
+    let mut icon = std::ptr::null_mut();
+    unsafe { LoadIconMetric(instance(), ICON_ID as _, LIM_SMALL, &mut icon) };
+    f(icon);
+    unsafe { DestroyIcon(icon) };
+}
+
 pub fn add_icon(window: HWND) {
     let mut data = icon_data(window);
     data.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP;
@@ -32,13 +40,12 @@ pub fn add_icon(window: HWND) {
     for (to, from) in data.szTip.iter_mut().zip(wide(&tip)) {
         *to = from;
     }
-    unsafe {
-        LoadIconMetric(instance(), ICON_ID as _, LIM_SMALL, &mut data.hIcon);
+    // The shell keeps its own copy of the icon.
+    with_icon(|icon| {
+        data.hIcon = icon;
         // May fail before Explorer is ready. TaskbarCreated adds it later.
-        Shell_NotifyIconW(NIM_ADD, &data);
-        // The shell keeps its own copy.
-        DestroyIcon(data.hIcon);
-    }
+        unsafe { Shell_NotifyIconW(NIM_ADD, &data) };
+    });
 }
 
 pub fn remove_icon(window: HWND) {
