@@ -5,7 +5,7 @@ Windows tray program that switches the keyboard layout according to the physical
 ## Status
 
 - Version 1.0.0 is complete. All planned features are built.
-- Tested by the user: installing over the running program, restart, sign-out, lock screen. Not tested: the uninstaller, and the list in `README.md`.
+- Tested by the user: installing over the running program, uninstalling, restart, sign-out, lock screen. Not tested: see the list in `README.md`.
 - The GitHub repository `tssajo/RustKeyboard` is **private**. Never change the visibility or publish a release without asking.
 - The user has the program in daily use. **Ask before stopping or replacing it.**
 - Do not ask the user to test sleep/resume: they do not use it.
