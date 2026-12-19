@@ -1,0 +1,20 @@
+# Build output (Cargo.lock is committed: this is an application)
+/target/
+**/*.rs.bk
+*.pdb
+
+# Scratch files and screenshots
+/temp/
+
+# Local settings and secrets
+.env
+.env.*
+.claude/settings.local.json
+
+# Editors and OS
+.vs/
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
