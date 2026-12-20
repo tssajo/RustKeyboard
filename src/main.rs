@@ -73,7 +73,7 @@ fn main() {
 
 /// The mutex lives until the process ends.
 fn is_only_instance() -> bool {
-    let name = wide(r"Local\RustKeyboard");
+    let name = wide(&format!(r"Local\{APP_NAME}"));
     unsafe {
         let mutex = CreateMutexW(null(), 0, name.as_ptr());
         !mutex.is_null() && GetLastError() != ERROR_ALREADY_EXISTS
@@ -197,10 +197,7 @@ fn on_tray_click(window: HWND) {
     }
     let content = Content {
         keyboards: with_app(|app| app.saved_keyboards()),
-        layouts: layouts::installed()
-            .into_iter()
-            .map(|layout| (layout, layouts::name(layout)))
-            .collect(),
+        layouts: layouts::installed_with_names(),
         starts_with_windows: startup::is_enabled(),
     };
     match menu::show(window, &content) {

@@ -130,9 +130,10 @@ fn parse_line(line: &str) -> Option<Entry> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::layout::samples;
 
-    const EN: Action = Action::Use(Layout(0x0409_0409));
-    const HU: Action = Action::Use(Layout(0xF018_040E));
+    const EN: Action = Action::Use(samples::EN);
+    const HU: Action = Action::Use(samples::HU);
 
     fn keyboard(id: &str, model: &str) -> Keyboard {
         Keyboard {

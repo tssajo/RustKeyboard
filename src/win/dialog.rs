@@ -24,10 +24,10 @@ const ID_FIRST_LAYOUT: i32 = 1000;
 
 /// Asks for the layout of a keyboard. None if canceled.
 pub fn ask_layout(keyboard: &Keyboard) -> Option<Action> {
-    let layouts = layouts::installed();
+    let layouts = layouts::installed_with_names();
     let names: Vec<_> = layouts
         .iter()
-        .map(|&l| wide(&without_access_key(&layouts::name(l))))
+        .map(|(_, name)| wide(&without_access_key(name)))
         .collect();
     let radio_buttons: Vec<_> = (ID_FIRST_LAYOUT..)
         .zip(&names)
@@ -66,7 +66,7 @@ pub fn ask_layout(keyboard: &Keyboard) -> Option<Action> {
         ID_IGNORE => Some(Action::Ignore),
         IDOK => {
             let index = usize::try_from(selected - ID_FIRST_LAYOUT).ok()?;
-            layouts.get(index).copied().map(Action::Use)
+            layouts.get(index).map(|&(layout, _)| Action::Use(layout))
         }
         _ => None,
     }

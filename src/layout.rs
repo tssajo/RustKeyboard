@@ -37,6 +37,15 @@ impl Layout {
     }
 }
 
+/// Sample layouts for tests.
+#[cfg(test)]
+pub mod samples {
+    use super::Layout;
+
+    pub const EN: Layout = Layout(0x0409_0409);
+    pub const HU: Layout = Layout(0xF018_040E);
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

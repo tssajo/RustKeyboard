@@ -142,17 +142,13 @@ pub fn show(window: HWND, content: &Content) -> Option<Command> {
 #[cfg(test)]
 pub fn build_for_test() {
     let keyboard = super::devices::describe("test");
-    let layouts: Vec<_> = super::layouts::installed()
-        .into_iter()
-        .map(|layout| (layout, super::layouts::name(layout)))
-        .collect();
     Menu::build(&Content {
         keyboards: vec![SavedKeyboard {
             keyboard,
             action: Action::Ignore,
             connected: true,
         }],
-        layouts,
+        layouts: super::layouts::installed_with_names(),
         starts_with_windows: false,
     });
 }
@@ -160,12 +156,10 @@ pub fn build_for_test() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::layout::samples::{EN, HU};
     use windows_sys::Win32::UI::WindowsAndMessaging::{
         GetMenuItemCount, GetMenuItemID, GetMenuState, GetSubMenu, MF_BYPOSITION,
     };
-
-    const EN: Layout = Layout(0x0409_0409);
-    const HU: Layout = Layout(0xF018_040E);
 
     fn saved(action: Action) -> SavedKeyboard {
         SavedKeyboard {

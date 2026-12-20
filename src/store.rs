@@ -5,11 +5,13 @@ use std::fs::{self, File};
 use std::io::{self, ErrorKind, Write};
 use std::path::{Path, PathBuf};
 
+use crate::win::APP_NAME;
+
 /// `%LOCALAPPDATA%\RustKeyboard\config.txt`
 fn config_path() -> io::Result<PathBuf> {
     let base = env::var_os("LOCALAPPDATA")
         .ok_or_else(|| io::Error::new(ErrorKind::NotFound, "LOCALAPPDATA is not set"))?;
-    Ok(PathBuf::from(base).join("RustKeyboard").join("config.txt"))
+    Ok(PathBuf::from(base).join(APP_NAME).join("config.txt"))
 }
 
 /// None if there are no settings yet.

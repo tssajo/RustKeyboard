@@ -69,10 +69,6 @@ impl App {
         self.unsaved = true;
     }
 
-    fn is_connected(&self, id: &str) -> bool {
-        self.keyboards.values().any(|k| k.id == id)
-    }
-
     /// Sorted by name.
     pub fn saved_keyboards(&self) -> Vec<SavedKeyboard> {
         let mut saved: Vec<_> = self
@@ -81,7 +77,7 @@ impl App {
             .map(|(keyboard, action)| SavedKeyboard {
                 keyboard: keyboard.clone(),
                 action,
-                connected: self.is_connected(&keyboard.id),
+                connected: is_connected(&self.keyboards, &keyboard.id),
             })
             .collect();
         saved.sort_by(|a, b| {
@@ -113,8 +109,8 @@ impl App {
         };
         let mut action = self.settings.get(&keyboard.id);
         if action.is_none() {
-            let is_connected = |id: &str| self.keyboards.values().any(|k| k.id == id);
-            if self.settings.adopt(keyboard, is_connected) {
+            let connected = |id: &str| is_connected(&self.keyboards, id);
+            if self.settings.adopt(keyboard, connected) {
                 self.unsaved = true;
                 action = self.settings.get(&keyboard.id);
             }
@@ -162,12 +158,15 @@ impl App {
     }
 }
 
+fn is_connected(keyboards: &HashMap<isize, Keyboard>, id: &str) -> bool {
+    keyboards.values().any(|k| k.id == id)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::layout::samples::{EN, HU};
 
-    const EN: Layout = Layout(0x0409_0409);
-    const HU: Layout = Layout(0xF018_040E);
     const INSTALLED: &[Layout] = &[EN, HU];
 
     fn keyboard(id: &str) -> Keyboard {

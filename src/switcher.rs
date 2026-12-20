@@ -32,9 +32,7 @@ impl Switcher {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    const EN: Layout = Layout(0x0409_0409);
-    const HU: Layout = Layout(0xF018_040E);
+    use crate::layout::samples::{EN, HU};
 
     #[test]
     fn first_key_always_broadcasts() {

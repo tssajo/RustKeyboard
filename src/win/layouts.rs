@@ -31,8 +31,12 @@ pub fn installed() -> Vec<Layout> {
         .collect()
 }
 
+pub fn installed_with_names() -> Vec<(Layout, String)> {
+    installed().into_iter().map(|l| (l, name(l))).collect()
+}
+
 /// "Language / layout name".
-pub fn name(layout: Layout) -> String {
+fn name(layout: Layout) -> String {
     let language = language_name(layout.language());
     format!("{language} / {}", layout_name(layout))
 }
@@ -113,8 +117,8 @@ mod tests {
     #[test]
     #[ignore = "prints the layouts of this PC"]
     fn print_layouts() {
-        for layout in installed() {
-            println!("{:08X} {}", layout.0, name(layout));
+        for (layout, name) in installed_with_names() {
+            println!("{:08X} {name}", layout.0);
         }
         println!("foreground: {:08X}", foreground().1.0);
     }
