@@ -11,12 +11,14 @@ The switch is **global**: all programs and the Windows default change together. 
 - Remembers a layout for each physical keyboard. Asks once, the first time you press a key on a new one.
 - Recognizes a keyboard when you reconnect it, and is designed to do so in another USB port too.
 - Can ignore devices that only act like keyboards, such as some mice and presenters.
+- Filters out phantom key presses: keyboard events that Windows reports although nobody pressed a key, such as input without a device or with an invalid key code. In daily use, the original RightKeyboard sometimes asked for a layout out of nowhere. That has not happened with RustKeyboard.
 - Can start with Windows.
 - One small native program: no .NET or other runtime, no driver, no keyboard hooks. It runs without administrator rights.
+- Uses very little memory: about 2 MB, compared with about 25 MB for the original RightKeyboard (private memory, measured on the same PC).
 
 ## Requirements
 
-- 64-bit Windows 10 or 11. Developed and tested on Windows 10.
+- 64-bit Windows 10 or 11. Developed and tested on Windows 10. It should also work on Windows 11, but that has not been tested yet.
 - The keyboard layouts you need, already added in the Windows language settings. RustKeyboard only switches between them.
 
 ## Installation
@@ -27,7 +29,7 @@ The switch is **global**: all programs and the Windows default change together. 
 
 **You do not need an administrator account to use it.** If your Windows account is not an administrator, enter the password of an administrator account when Windows asks. Only the installation uses that account. RustKeyboard runs under your own account, with your own settings.
 
-**No administrator password?** Download `RustKeyboard.exe` instead and put it in any folder of your own. It needs no installation.
+**No administrator password?** Download the standalone version, `RustKeyboard.exe`, and put it in any folder of your own. It needs no installation. It saves its settings in the same place as the installed version.
 
 **Windows may show a warning**, because the program is not signed with a paid certificate. In the "Windows protected your PC" window, click **More info**, then **Run anyway**. Some antivirus programs may also report it by mistake. If you prefer, build it yourself (see [Building](#building)).
 
@@ -93,10 +95,15 @@ Tested in daily use on Windows 10, including updating the running program, resta
 
 These should work, but have not been tested:
 
+- Windows 11.
 - Sleep and wake.
 - Moving a keyboard to another USB port.
 - Bluetooth keyboards.
 - Two keyboards of the same model.
+
+### Reporting problems
+
+If you find a bug, please open an [issue](https://github.com/tssajo/RustKeyboard/issues). Include your Windows version and your keyboard models. Reports that something on the list above works are welcome too.
 
 ## How it works
 
