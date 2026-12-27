@@ -5,11 +5,10 @@ Windows tray program that switches the keyboard layout according to the physical
 ## Status
 
 - Version 1.0.0 is complete. All planned features are built.
-- Tested by the user: installing over the running program, uninstalling, restart, sign-out, lock screen. Not tested: see the list in `README.md`.
-- The GitHub repository `tssajo/RustKeyboard` is **private**. Never change the visibility or publish a release without asking.
-- The user has the program in daily use. **Ask before stopping or replacing it.**
-- Do not ask the user to test sleep/resume: they do not use it.
-- The user will not pay for code signing.
+- Tested: installing over the running program, uninstalling, restart, sign-out, lock screen. Not tested: see the list in `README.md`.
+- Never publish a release without asking.
+- The program may be in use on the development PC. **Ask before stopping or replacing it.**
+- The program is not code-signed.
 
 ## Workflow
 
@@ -24,8 +23,8 @@ Windows tray program that switches the keyboard layout according to the physical
 
 ## Rules that must not change
 
-- **The switch is global.** It broadcasts to all applications **and** changes the system default input language. The user wants one layout everywhere. This is intentional, not a bug: never change it to "active window only".
-- **Never filter out modifiers.** The user taps Shift on a keyboard to force the switch without typing a letter. Shift also opens the dialog for an unknown keyboard.
+- **The switch is global.** It broadcasts to all applications **and** changes the system default input language. One layout everywhere. This is intentional, not a bug: never change it to "active window only".
+- **Never filter out modifiers.** Users tap Shift on a keyboard to force the switch without typing a letter. Shift also opens the dialog for an unknown keyboard.
 - **No keyboard hooks.** The first key after changing keyboards may use the old layout. Fixing that needs a low-level hook that swallows and re-sends keys: too fragile.
 - Out of scope: GUI frameworks, settings window, About dialog, import/export (copying `config.txt` is enough), device grouping, diagnostics.
 
@@ -64,7 +63,7 @@ Windows tray program that switches the keyboard layout according to the physical
 - **The current user may not be an administrator.** UAC then uses another account, so elevated code sees the wrong `HKCU` and `%LOCALAPPDATA%`, and must not start the program.
 - Windows can start the whole uninstaller as that other account. The elevated part therefore deletes the Run value of all signed-in users through `HKU`.
 - It closes the running program with `WM_CLOSE` to the window class `RustKeyboard`.
-- Idea for later, only if the user asks: an option to install without administrator rights into the folder of the user. Program Files stays the default.
+- Idea for later, only on request: an option to install without administrator rights into the folder of the user. Program Files stays the default.
 
 ## License
 
